@@ -8,6 +8,8 @@ import transaxle from "./assets/plates/02-transaxle.jpg";
 import v12 from "./assets/plates/03-v12.jpg";
 import cockpit from "./assets/plates/04-cockpit.jpg";
 import brake from "./assets/plates/05-brake.jpg";
+import gearset from "./assets/plates/06-gearset.jpg";
+import rear from "./assets/plates/07-rear.jpg";
 
 const FIGURES: [string, string, string][] = [
   ["System output", "1 181", "hp @ 9 400"],
@@ -42,6 +44,12 @@ const PLATES: { src: string; n: string; title: string; body: string }[] = [
     n: "Plate V",
     title: "Corner",
     body: "410 × 38 mm carbon-ceramic disc, six-piston monobloc caliper, forged magnesium centre-lock wheel.",
+  },
+  {
+    src: gearset,
+    n: "Plate VI",
+    title: "The seven pairs, out of the box",
+    body: "Every pair sums to 94 teeth, so one hob cuts all seven and the shaft centres never move. Laid out in order on the bench, reverse triad at the end where it belongs.",
   },
 ];
 
@@ -280,6 +288,29 @@ export default function App() {
           </div>
         </section>
 
+        {/* ------------------------------ interleaf ------------------------------ */}
+        <section className="relative border-t border-ink/25 bg-ink">
+          <div className="relative h-[58vh] min-h-[380px] w-full overflow-hidden">
+            <img
+              src={rear}
+              alt="Rear three-quarter render of the Kestrel with the wing at 68 degrees"
+              className="absolute inset-0 h-full w-full object-cover object-[58%_58%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
+            <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-end px-5 pb-8 sm:px-8">
+              <p className="label text-cadmium">Interleaf — rear, wing at 68°, 1/8 s at f/4</p>
+              <p className="aside-voice mt-3 max-w-3xl text-[26px] leading-[1.24] text-paper sm:text-[34px]">
+                “The diffuser makes 61 % of the car’s downforce and costs 0.06 of Cd doing it.”
+              </p>
+              <p className="num mt-3 text-[12px] tracking-wide text-paper/60">
+                ClA 3.60 · 1 083 kg at 250 km/h · CdA 0.673 · wing 12° → 68° in 0.6 s
+              </p>
+            </div>
+            <div className="absolute right-5 top-5 h-8 w-8 border-t border-r border-paper/50" />
+          </div>
+        </section>
+
         {/* ------------------------------ plates ------------------------------ */}
         <section id="plates" className="border-t border-ink/25 bg-paper2/60">
           <div className="mx-auto max-w-[1600px] px-5 pt-10 pb-16 sm:px-8">
@@ -295,14 +326,16 @@ export default function App() {
               {PLATES.map((p, i) => (
                 <figure
                   key={p.n}
-                  className={`reveal group ${i === 0 ? "lg:col-span-7" : i === 1 ? "lg:col-span-5" : i === 2 ? "lg:col-span-5" : "lg:col-span-7"}`}
+                  className={`reveal group ${i === 4 ? "lg:col-span-12" : i === 0 || i === 3 ? "lg:col-span-7" : "lg:col-span-5"}`}
                 >
                   <div className="relative overflow-hidden border border-ink/35 bg-paper">
                     <img
                       src={p.src}
                       alt={p.title}
                       loading="lazy"
-                      className="block aspect-[3/2] w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
+                      className={`block w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03] ${
+                        i === 4 ? "aspect-[21/9]" : "aspect-[3/2]"
+                      }`}
                     />
                     <span className="absolute left-0 top-0 bg-paper px-2 py-1 label text-cadmium">{p.n}</span>
                   </div>
