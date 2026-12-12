@@ -307,7 +307,7 @@ export default function App() {
                 rel="noreferrer"
                 className="label text-warm underline decoration-ink/30 underline-offset-4 transition-colors hover:text-cadmium hover:decoration-cadmium"
               >
-                renders/ · seven PNGs in the repository ↗
+                renders/blender/ · 5 Cycles plates + .blend ↗
               </a>
             </div>
 
@@ -347,9 +347,11 @@ export default function App() {
               <p className="mt-4 max-w-md font-sans text-[13.5px] leading-relaxed text-paper/60">
                 One module, tooth counts first, every number on this sheet derived from the same model that moves the
                 parts. Skill installed from <span className="num">github.com/wheresryan22/anatomy</span> into{" "}
-                <span className="num">.claude/skills/anatomy</span> and committed alongside this sheet. All seven studio
-                plates live in <span className="num">renders/</span>; the site serves optimised copies from{" "}
-                <span className="num">src/assets/plates/</span>.
+                <span className="num">.claude/skills/anatomy</span> and committed alongside this sheet. The imagery is{" "}
+                <span className="num">Blender 4.2.9</span>, ray-traced by Cycles from{" "}
+                <span className="num">blender/kestrel.py</span> — no generated pictures anywhere. Five plates in{" "}
+                <span className="num">renders/blender/</span>, model exports as{" "}
+                <span className="num">kestrel-vk7.blend / .glb / .obj</span>.
               </p>
               <a
                 href="https://github.com/bravesigma/kestrel-anatomy"
