@@ -103,8 +103,8 @@ export default function Elevation() {
         </aside>
 
         <div className="relative">
-          <div className="relative border border-ink/40 bg-paper2/70 grid-paper">
-            <svg viewBox="0 0 1600 680" className="block h-auto w-full" role="img" aria-label="Cutaway side elevation of the Veldt Kestrel">
+          <div className="relative overflow-x-auto border border-ink/40 bg-paper2/70 grid-paper">
+            <svg viewBox="0 0 1600 680" className="block h-auto w-full min-w-[860px]" role="img" aria-label="Cutaway side elevation of the Veldt Kestrel">
               <defs>
                 <clipPath id="bodyclip">
                   <path d={BODY} />

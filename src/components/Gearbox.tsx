@@ -443,7 +443,7 @@ export default function Gearbox() {
             <table className="w-full min-w-[900px] border-collapse">
               <thead>
                 <tr className="border-b border-ink/40">
-                  {["Gear", "Driver", "Driven", "Ratio", "× final", "v max", "rpm @ 100", "Wheel torque", "Mesh", "Step"].map((h) => (
+                  {["Gear", "Driver", "Driven", "Ratio", "× final", "v max", "rpm @ 100", "Wheel torque", "Tract. g", "Mesh", "Step"].map((h) => (
                     <th key={h} className="label py-2 pr-4 text-left font-medium text-warm">
                       {h}
                     </th>
@@ -469,6 +469,7 @@ export default function Gearbox() {
                       <td className="num py-2.5 pr-4">{r.vMax.toFixed(1)} km/h</td>
                       <td className="num py-2.5 pr-4">{isNaN(r.rpm100) ? "—" : Math.round(r.rpm100).toLocaleString("en-US")}</td>
                       <td className="num py-2.5 pr-4">{Math.round(r.wheelTorque).toLocaleString("en-US")} Nm</td>
+                      <td className="num py-2.5 pr-4">{r.g.toFixed(2)} g</td>
                       <td className="num py-2.5 pr-4">{Math.round(r.meshHz).toLocaleString("en-US")} Hz</td>
                       <td className="num py-2.5 pr-4">{isNaN(r.step) ? "—" : `${r.step.toFixed(3)}×`}</td>
                     </tr>
