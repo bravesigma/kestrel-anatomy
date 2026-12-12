@@ -96,13 +96,8 @@ export default function App() {
           </div>
 
           <dl className="mt-8 grid grid-cols-2 border-t border-ink/25 sm:grid-cols-3">
-            {FIGURES.map(([label, value, unit], i) => (
-              <div
-                key={label}
-                className={`border-b border-ink/15 py-3 pr-4 ${i % 2 === 0 ? "border-r sm:border-r" : ""} ${
-                  i % 3 !== 2 ? "sm:border-r" : "sm:border-r-0"
-                } sm:pl-0 pl-0 ${i % 2 === 1 ? "pl-4 sm:pl-4" : ""}`}
-              >
+            {FIGURES.map(([label, value, unit]) => (
+              <div key={label} className="border-b border-ink/15 py-3 pr-5">
                 <dt className="label text-warm">{label}</dt>
                 <dd className="num mt-1 text-[26px] leading-none">{value}</dd>
                 <dd className="num mt-1 text-[11px] text-warm">{unit}</dd>
@@ -134,7 +129,7 @@ export default function App() {
 
       {/* ------------------------------ figures band ------------------------------ */}
       <div className="border-y border-ink/25 bg-ink text-paper">
-        <div className="mx-auto grid max-w-[1600px] grid-cols-2 gap-x-6 gap-y-3 px-5 py-4 sm:grid-cols-3 sm:px-8 lg:grid-cols-6">
+        <div className="mx-auto grid max-w-[1600px] grid-cols-2 gap-x-6 gap-y-3 px-5 py-4 sm:grid-cols-4 sm:px-8 lg:grid-cols-7">
           {ROWS.slice(1).map((r) => (
             <div key={r.id} className="flex items-baseline gap-2">
               <span className="font-display text-2xl leading-none text-cadmium">{r.id}</span>

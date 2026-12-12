@@ -79,6 +79,12 @@ ROWS.forEach((r, i) => {
   r.step = prev && prev.id !== "R" && r.id !== "R" ? prev.total / r.total : NaN;
 });
 
+/* reverse is road-speed limited to 4 500 rpm — 53 km/h, and never driven at 100 */
+const REV = ROWS[0];
+REV.vMax = rpmToKmh(4500, REV.total);
+REV.rpm100 = NaN;
+REV.meshHz = (4500 / 60) * REV.nin;
+
 export const byId = (id: string) => ROWS.find((r) => r.id === id)!;
 
 /* ---------------------------- live state ---------------------------- */
@@ -188,14 +194,14 @@ export type Callout = {
 };
 
 export const CALLOUTS: Callout[] = [
-  { n: "01", title: "Splitter", anchor: [150, 566], marker: [150, 640], body: "12 mm carbon laminate with an 18 mm fence. It feeds the front venturi tunnel and carries the ride-height sensors that trim the wing 40 times a second.", spec: "1 180 N @ 250 km/h" },
-  { n: "02", title: "Monocoque", anchor: [560, 470], marker: [560, 116], body: "One tub, T800 over T400, 63 kg, eleven autoclave cycles. The sills are 240 mm deep so the driver steps over structure, not over a floor.", spec: "63 kg · 42 000 Nm/deg" },
-  { n: "03", title: "Front suspension", anchor: [532, 505], marker: [532, 640], body: "Unequal-length wishbones, pushrod into an inboard Öhlins TTX40. The rockers are machined from one billet and pivot on spherical bearings, not bushes.", spec: "118 mm travel · 4-way" },
-  { n: "04", title: "Carbon brakes", anchor: [400, 452], marker: [330, 116], body: "410 × 38 mm carbon-ceramic discs, 6-piston monobloc calipers, 1 050 °C maximum. The rear axle blends up to 0.25 g of regen through the MGU-K.", spec: "100 → 0 in 28.4 m" },
-  { n: "05", title: "Fuel cell", anchor: [940, 470], marker: [940, 640], body: "78 litres in a foam-filled FIA bladder sitting low between the tub and the engine, 48 : 52 balance when full and 51 : 49 when it is not.", spec: "78 L · 34 kg dry" },
-  { n: "06", title: "V12, flat-plane", anchor: [1150, 430], marker: [1150, 116], body: "60° V12 on a flat-plane crank: even firing every 60°, no cross-plane balance shaft, an exhaust note that climbs to 8 657 Hz before the driver lifts.", spec: "5 996 cc · 9 800 rpm" },
-  { n: "07", title: "MGU-K", anchor: [1000, 440], marker: [1000, 116], body: "120 kW on the crank nose, 200 Nm, filled between 4 200 and 7 000 rpm so the V12 never has to make its own torque down there.", spec: "120 kW · 400 V" },
-  { n: "08", title: "Dog-box transaxle", anchor: [1420, 470], marker: [1420, 640], body: "Seven speeds, constant mesh, dog rings instead of synchros. The cassette lifts out with the propshaft attached — 42 ms from one gate to the next.", spec: "74 kg · 42 ms" },
-  { n: "09", title: "Diffuser", anchor: [1470, 552], marker: [1470, 640], body: "14° ramp, four strakes, sealed to the underfloor. It makes 61 % of the car's downforce and costs 0.06 of Cd doing it.", spec: "ClA 3.60 total" },
-  { n: "10", title: "Cockpit", anchor: [760, 430], marker: [760, 116], body: "Two seat shells, fixed; the pedals and column move instead. Six-point harness, 2.4 turns lock-to-lock, and a shift light that arms at 9 200.", spec: "2.4 turns · 1 148 mm roof" },
+  { n: "01", title: "Splitter", anchor: [150, 566], marker: [150, 630], body: "12 mm carbon laminate with an 18 mm fence. It feeds the front venturi tunnel and carries the ride-height sensors that trim the wing 40 times a second.", spec: "1 180 N @ 250 km/h" },
+  { n: "02", title: "Monocoque", anchor: [577, 470], marker: [577, 116], body: "One tub, T800 over T400, 63 kg, eleven autoclave cycles. The toe board sits 690 mm behind the front axle — the driver's feet are behind the wheel, not over it.", spec: "63 kg · 42 000 Nm/deg" },
+  { n: "03", title: "Front suspension", anchor: [640, 460], marker: [640, 630], body: "Unequal-length wishbones, pushrod into an inboard Öhlins TTX40 bolted to the tub. The rocker is machined from one billet and pivots on spherical bearings, not bushes.", spec: "118 mm travel · 4-way" },
+  { n: "04", title: "Carbon brakes", anchor: [340, 494], marker: [330, 116], body: "410 × 38 mm carbon-ceramic discs, 6-piston monobloc calipers, 1 050 °C maximum. The rear axle blends up to 0.25 g of regen through the MGU-K.", spec: "100 → 0 in 28.4 m" },
+  { n: "05", title: "Fuel cell", anchor: [940, 470], marker: [940, 630], body: "78 litres in a foam-filled FIA bladder sitting low between the tub and the engine, 48 : 52 balance when full and 51 : 49 when it is not.", spec: "78 L · 34 kg dry" },
+  { n: "06", title: "V12, flat-plane", anchor: [1150, 386], marker: [1150, 116], body: "60° V12 on a flat-plane crank: even firing every 60°, no cross-plane balance shaft, an exhaust note whose second order climbs to 8 657 Hz before the driver lifts.", spec: "5 996 cc · 9 800 rpm" },
+  { n: "07", title: "MGU-K", anchor: [1070, 455], marker: [1064, 116], body: "120 kW on the crank nose, 200 Nm, filled between 4 200 and 7 000 rpm so the V12 never has to make its own torque down there.", spec: "120 kW · 400 V" },
+  { n: "08", title: "Dog-box transaxle", anchor: [1420, 470], marker: [1420, 630], body: "Seven speeds, constant mesh, dog rings instead of synchros. The cassette lifts out with the propshaft attached — 42 ms from one gate to the next.", spec: "74 kg · 42 ms" },
+  { n: "09", title: "Diffuser", anchor: [1480, 555], marker: [1480, 630], body: "14° ramp, four strakes, sealed to the underfloor. It makes 61 % of the car's downforce and costs 0.06 of Cd doing it.", spec: "ClA 3.60 total" },
+  { n: "10", title: "Cockpit", anchor: [790, 450], marker: [790, 116], body: "Two seat shells, fixed; the pedals and column move instead. Six-point harness, 2.4 turns lock-to-lock, and a shift light that arms at 9 200.", spec: "2.4 turns · 1 148 mm roof" },
 ];

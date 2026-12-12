@@ -87,7 +87,7 @@ function SectionStrip({ activeId, onPick }: { activeId: string; onPick: (id: str
         const m = g.idler ? (2 * 94) / (g.nin + 2 * g.idler + g.nout) : 2;
         const hIn = m * g.nin;
         const hOut = m * g.nout;
-        const hId = g.idler ? 188 - hIn - hOut : 0;
+        const hId = g.idler ? 94 - hIn / 2 - hOut / 2 : 0;
         const fill = on ? "#d8412a" : "#e4dccd";
         const teeth = (y: number, h: number, key: string) =>
           Array.from({ length: 14 }, (_, t) => t - 6.5).map((o) => {
@@ -107,7 +107,7 @@ function SectionStrip({ activeId, onPick }: { activeId: string; onPick: (id: str
             {teeth(90, hIn, "i")}
             {teeth(184, hOut, "o")}
             {g.idler && (
-              <rect x={x + 20} y={90 + hIn / 2} width="24" height={hId} fill="#e4dccd" stroke="#17140f" strokeWidth="1.4" strokeDasharray="5 4" />
+              <rect x={x - 12} y={90 + hIn / 2} width="24" height={hId} fill="#e4dccd" stroke="#17140f" strokeWidth="1.4" strokeDasharray="5 4" />
             )}
             <text x={x} y="30" textAnchor="middle" className="num" fontSize="14" fontWeight="600" fill={on ? "#d8412a" : "#17140f"}>
               {g.id}
@@ -178,9 +178,11 @@ export default function Gearbox() {
   const eMesh = useRef<HTMLSpanElement>(null);
   const eBar = useRef<HTMLDivElement>(null);
 
+  const maxRpm = gear === "R" ? 4500 : REDLINE;
+
   useEffect(() => {
-    target.current = IDLE + (REDLINE - IDLE) * throttle;
-  }, [throttle]);
+    target.current = IDLE + (maxRpm - IDLE) * throttle;
+  }, [throttle, maxRpm]);
 
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -212,6 +214,8 @@ export default function Gearbox() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
       const i = GATE.indexOf(gear);
       if (e.key === "ArrowUp" || e.key === "ArrowRight") {
         e.preventDefault();
@@ -348,10 +352,10 @@ export default function Gearbox() {
               max={100}
               value={Math.round(throttle * 100)}
               onChange={(e) => setThrottle(Number(e.target.value) / 100)}
-              className="h-1 w-full cursor-pointer appearance-none bg-ink/25 accent-cadmium"
+              className="w-full cursor-pointer accent-cadmium"
               aria-label="Throttle"
             />
-            <span className="label shrink-0 text-cadmium">rev to 9 800</span>
+            <span className="label shrink-0 text-cadmium">{gear === "R" ? "rev limited 4 500" : "rev to 9 800"}</span>
           </div>
         </div>
 
@@ -446,7 +450,7 @@ export default function Gearbox() {
                       <td className="num py-2.5 pr-4">{r.ratio.toFixed(4)}</td>
                       <td className="num py-2.5 pr-4">{r.total.toFixed(4)}</td>
                       <td className="num py-2.5 pr-4">{r.vMax.toFixed(1)} km/h</td>
-                      <td className="num py-2.5 pr-4">{Math.round(r.rpm100).toLocaleString("en-US")}</td>
+                      <td className="num py-2.5 pr-4">{isNaN(r.rpm100) ? "—" : Math.round(r.rpm100).toLocaleString("en-US")}</td>
                       <td className="num py-2.5 pr-4">{Math.round(r.wheelTorque).toLocaleString("en-US")} Nm</td>
                       <td className="num py-2.5 pr-4">{Math.round(r.meshHz).toLocaleString("en-US")} Hz</td>
                       <td className="num py-2.5 pr-4">{isNaN(r.step) ? "—" : `${r.step.toFixed(3)}×`}</td>

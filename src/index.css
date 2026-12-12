@@ -56,6 +56,10 @@ body {
   border-color: rgba(23, 20, 15, 0.28);
 }
 
+section[id] {
+  scroll-margin-top: 3rem;
+}
+
 /* hairline drafting grid, used behind plates */
 .grid-paper {
   background-image:

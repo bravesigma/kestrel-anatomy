@@ -20,45 +20,27 @@ function Wheel({ w }: { w: (typeof WHEELS)[number] }) {
   const spokes = [0, 1, 2, 3, 4].map((i) => (i * 360) / 5 - 90);
   const tread = Array.from({ length: 44 }, (_, i) => (i * 360) / 44);
   const drills = Array.from({ length: 12 }, (_, i) => (i * 360) / 12);
+  const P = (a: number, r: number) => [w.cx + Math.cos((a * Math.PI) / 180) * r, w.cy + Math.sin((a * Math.PI) / 180) * r];
   return (
     <g>
       <circle cx={w.cx} cy={w.cy} r={w.r} fill="#17140f" />
-      {tread.map((a) => (
-        <line
-          key={a}
-          x1={w.cx + Math.cos((a * Math.PI) / 180) * (w.r - 9)}
-          y1={w.cy + Math.sin((a * Math.PI) / 180) * (w.r - 9)}
-          x2={w.cx + Math.cos((a * Math.PI) / 180) * (w.r - 1)}
-          y2={w.cy + Math.sin((a * Math.PI) / 180) * (w.r - 1)}
-          stroke="#f1ebe0"
-          strokeOpacity="0.22"
-          strokeWidth="2"
-        />
-      ))}
+      {tread.map((a) => {
+        const [x1, y1] = P(a, w.r - 9);
+        const [x2, y2] = P(a, w.r - 1);
+        return <line key={a} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#f1ebe0" strokeOpacity="0.22" strokeWidth="2" />;
+      })}
       <circle cx={w.cx} cy={w.cy} r={w.rim} fill="#e4dccd" stroke="#17140f" strokeWidth="2" />
       <circle cx={w.cx} cy={w.cy} r={w.disc} fill="#c9c1b2" stroke="#17140f" strokeWidth="1.4" />
-      {drills.map((a) => (
-        <circle
-          key={a}
-          cx={w.cx + Math.cos((a * Math.PI) / 180) * w.disc * 0.82}
-          cy={w.cy + Math.sin((a * Math.PI) / 180) * w.disc * 0.82}
-          r="2.4"
-          fill="#8c8478"
-        />
-      ))}
+      {drills.map((a) => {
+        const [x, y] = P(a, w.disc * 0.82);
+        return <circle key={a} cx={x} cy={y} r="2.4" fill="#8c8478" />;
+      })}
       <rect x={w.cx - w.disc - 7} y={w.cy - 21} width="17" height="42" rx="4" fill="#d8412a" stroke="#17140f" strokeWidth="1.2" />
-      {spokes.map((a) => (
-        <line
-          key={a}
-          x1={w.cx + Math.cos((a * Math.PI) / 180) * (w.disc + 6)}
-          y1={w.cy + Math.sin((a * Math.PI) / 180) * (w.disc + 6)}
-          x2={w.cx + Math.cos((a * Math.PI) / 180) * (w.rim - 4)}
-          y2={w.cy + Math.sin((a * Math.PI) / 180) * (w.rim - 4)}
-          stroke="#17140f"
-          strokeWidth="7"
-          strokeLinecap="round"
-        />
-      ))}
+      {spokes.map((a) => {
+        const [x1, y1] = P(a, w.disc + 6);
+        const [x2, y2] = P(a, w.rim - 4);
+        return <line key={a} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#17140f" strokeWidth="7" strokeLinecap="round" />;
+      })}
       <circle cx={w.cx} cy={w.cy} r="12" fill="#17140f" />
       <circle cx={w.cx} cy={w.cy} r="4" fill="#e4dccd" />
     </g>
@@ -75,9 +57,8 @@ export default function Elevation() {
         .ld { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .7s cubic-bezier(.16,1,.3,1); }
         .ld.on { stroke-dashoffset: 0; }
         .hot { cursor: pointer; }
-        .hot circle.dot { transition: fill .25s, r .25s; }
+        .hot circle.dot { transition: fill .25s; }
         .hot:hover circle.dot { fill: #d8412a; }
-        .hot:hover text { fill: #f1ebe0; }
       `}</style>
 
       <div className="mx-auto max-w-[1600px] px-5 pt-10 pb-4 sm:px-8">
@@ -91,7 +72,7 @@ export default function Elevation() {
       </div>
 
       <div className="mx-auto grid max-w-[1600px] gap-8 px-5 pb-14 sm:px-8 lg:grid-cols-[320px_1fr]">
-        <aside className="lg:sticky lg:top-6 lg:self-start">
+        <aside className="lg:sticky lg:top-14 lg:self-start">
           <p className="label mb-3 text-warm">Index of parts</p>
           <ul className="border-t border-ink/20">
             {CALLOUTS.map((k) => {
@@ -100,8 +81,8 @@ export default function Elevation() {
                 <li key={k.n} className="border-b border-ink/20">
                   <button
                     onClick={() => setActive(k.n)}
-                    className={`group flex w-full items-center gap-3 px-1 py-2.5 text-left transition-colors ${
-                      on ? "bg-ink text-paper" : "hover:bg-ink/6"
+                    className={`flex w-full items-center gap-3 px-1 py-2.5 text-left transition-colors ${
+                      on ? "bg-ink text-paper" : "hover:bg-ink/10"
                     }`}
                   >
                     <span className={`num text-[11px] ${on ? "text-cadmium" : "text-warm"}`}>{k.n}</span>
@@ -129,7 +110,7 @@ export default function Elevation() {
                   <path d={BODY} />
                 </clipPath>
                 <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#2b4c7e" stopOpacity="0.22" />
+                  <stop offset="0%" stopColor="#2b4c7e" stopOpacity="0.24" />
                   <stop offset="100%" stopColor="#2b4c7e" stopOpacity="0.08" />
                 </linearGradient>
               </defs>
@@ -141,41 +122,52 @@ export default function Elevation() {
               ))}
               <ellipse cx="810" cy="597" rx="690" ry="12" fill="#17140f" opacity="0.1" />
 
-              {/* ---------------- internals, clipped to the shell ---------------- */}
+              {/* shell base, then internals clipped to the shell, then the outline */}
+              <path d={BODY} fill="#f1ebe0" />
+
               <g clipPath="url(#bodyclip)">
-                {/* radiator + ducting */}
-                <rect x="168" y="424" width="162" height="112" fill="#e4dccd" stroke="#17140f" strokeWidth="2" />
-                {Array.from({ length: 15 }, (_, i) => 176 + i * 10.5).map((x) => (
+                {/* radiator */}
+                <rect x="168" y="424" width="150" height="112" fill="#e4dccd" stroke="#17140f" strokeWidth="2" />
+                {Array.from({ length: 13 }, (_, i) => 176 + i * 10.5).map((x) => (
                   <line key={x} x1={x} y1="430" x2={x} y2="530" stroke="#8c8478" strokeWidth="1.6" />
                 ))}
-                <path d="M 330,440 L 400,432 L 400,458 L 332,466 Z" fill="none" stroke="#17140f" strokeWidth="2" />
 
                 {/* monocoque section */}
-                <path d="M 466,392 L 484,566 L 884,566 L 884,286" fill="none" stroke="#17140f" strokeWidth="9" strokeLinejoin="round" />
-                <path d="M 496,404 L 512,540 L 856,540 L 856,300" fill="none" stroke="#e4dccd" strokeWidth="4" />
-                <path d="M 466,392 L 484,566" stroke="#d8412a" strokeWidth="2" />
+                <path d="M 566,392 L 584,566 L 884,566 L 884,286" fill="none" stroke="#17140f" strokeWidth="9" strokeLinejoin="round" />
+                <path d="M 596,404 L 612,540 L 856,540 L 856,300" fill="none" stroke="#e4dccd" strokeWidth="4" />
+                <path d="M 566,392 L 584,566" stroke="#d8412a" strokeWidth="2" />
 
-                {/* pedal box + dash + column */}
-                <rect x="516" y="500" width="16" height="34" rx="3" fill="#e4dccd" stroke="#17140f" strokeWidth="1.6" />
-                <rect x="516" y="536" width="16" height="26" rx="3" fill="#e4dccd" stroke="#17140f" strokeWidth="1.6" />
-                <path d="M 566,404 L 646,396 L 654,424 L 572,434 Z" fill="#e4dccd" stroke="#17140f" strokeWidth="2" />
-                <line x1="648" y1="438" x2="546" y2="502" stroke="#17140f" strokeWidth="3" />
-                <ellipse cx="660" cy="434" rx="27" ry="17" fill="none" stroke="#17140f" strokeWidth="5" transform="rotate(-24 660 434)" />
+                {/* pedal box, dash, column */}
+                <rect x="616" y="500" width="16" height="34" rx="3" fill="#e4dccd" stroke="#17140f" strokeWidth="1.6" />
+                <rect x="616" y="536" width="16" height="26" rx="3" fill="#e4dccd" stroke="#17140f" strokeWidth="1.6" />
+                <path d="M 666,404 L 746,396 L 754,424 L 672,434 Z" fill="#e4dccd" stroke="#17140f" strokeWidth="2" />
+                <line x1="748" y1="438" x2="646" y2="502" stroke="#17140f" strokeWidth="3" />
+                <ellipse cx="760" cy="434" rx="27" ry="17" fill="none" stroke="#17140f" strokeWidth="5" transform="rotate(-24 760 434)" />
+
+                {/* front inboard damper, rocker, pushrod, wishbones */}
+                <rect x="590" y="450" width="90" height="20" rx="10" fill="#d8cfbd" stroke="#17140f" strokeWidth="2" />
+                <circle cx="686" cy="460" r="8" fill="#e4dccd" stroke="#17140f" strokeWidth="2.4" />
+                <line x1="686" y1="466" x2="505" y2="540" stroke="#17140f" strokeWidth="4" />
+                <line x1="616" y1="486" x2="404" y2="460" stroke="#17140f" strokeWidth="5" />
+                <line x1="640" y1="566" x2="408" y2="526" stroke="#17140f" strokeWidth="5" />
 
                 {/* seat */}
                 <path
-                  d="M 726,398 C 744,386 772,388 782,402 L 792,468 C 796,506 786,538 766,550 L 730,550 C 714,538 710,512 714,486 Z"
+                  d="M 776,398 C 794,386 822,388 832,402 L 842,468 C 846,506 836,538 816,550 L 780,550 C 764,538 760,512 764,486 Z"
                   fill="#e4dccd"
                   stroke="#17140f"
                   strokeWidth="2"
                 />
-                <path d="M 744,414 L 774,414" stroke="#8c8478" strokeWidth="2" />
-                <path d="M 740,440 L 780,440" stroke="#8c8478" strokeWidth="2" />
+                <path d="M 794,414 L 824,414 M 790,440 L 830,440" stroke="#8c8478" strokeWidth="2" />
 
                 {/* fuel cell */}
                 <rect x="892" y="428" width="118" height="112" rx="6" fill="#e4dccd" stroke="#17140f" strokeWidth="2" strokeDasharray="7 5" />
-                <line x1="892" y1="470" x2="1010" y2="470" stroke="#8c8478" strokeWidth="1.5" />
-                <line x1="892" y1="504" x2="1010" y2="504" stroke="#8c8478" strokeWidth="1.5" />
+                <path d="M 892,470 H 1010 M 892,504 H 1010" stroke="#8c8478" strokeWidth="1.5" />
+
+                {/* rear inboard damper */}
+                <rect x="946" y="398" width="94" height="18" rx="9" fill="#d8cfbd" stroke="#17140f" strokeWidth="2" />
+                <circle cx="1046" cy="406" r="8" fill="#e4dccd" stroke="#17140f" strokeWidth="2.4" />
+                <line x1="1046" y1="412" x2="1130" y2="478" stroke="#17140f" strokeWidth="4" />
 
                 {/* V12 */}
                 <rect x="1058" y="392" width="204" height="122" rx="4" fill="#e4dccd" stroke="#17140f" strokeWidth="2.4" />
@@ -192,37 +184,26 @@ export default function Elevation() {
                 <path d="M 1268,420 L 1428,434 L 1436,520 L 1274,508 Z" fill="#d8cfbd" stroke="#17140f" strokeWidth="2.4" />
                 <circle cx="1330" cy="452" r="18" fill="none" stroke="#17140f" strokeWidth="2" strokeDasharray="4 3" />
                 <circle cx="1330" cy="494" r="24" fill="none" stroke="#17140f" strokeWidth="2" strokeDasharray="4 3" />
-                <line x1="1262" y1="470" x2="1268" y2="468" stroke="#17140f" strokeWidth="4" />
 
                 {/* exhaust */}
                 <path d="M 1256,516 C 1320,540 1380,546 1436,546 L 1512,542" fill="none" stroke="#17140f" strokeWidth="7" strokeLinecap="round" />
                 <path d="M 1256,516 C 1320,540 1380,546 1436,546 L 1512,542" fill="none" stroke="#e4dccd" strokeWidth="2.4" strokeLinecap="round" />
                 <rect x="1418" y="534" width="66" height="24" rx="10" fill="#d8cfbd" stroke="#17140f" strokeWidth="2" />
 
-                {/* suspension — front */}
-                <line x1="474" y1="466" x2="404" y2="462" stroke="#17140f" strokeWidth="5" />
-                <line x1="482" y1="532" x2="408" y2="526" stroke="#17140f" strokeWidth="5" />
-                <line x1="410" y1="522" x2="470" y2="464" stroke="#17140f" strokeWidth="4" />
-                <circle cx="478" cy="458" r="8" fill="#e4dccd" stroke="#17140f" strokeWidth="2.4" />
-                <rect x="486" y="436" width="86" height="18" rx="9" fill="#d8cfbd" stroke="#17140f" strokeWidth="2" />
-                <line x1="572" y1="445" x2="600" y2="445" stroke="#17140f" strokeWidth="3" />
-
-                {/* suspension — rear */}
-                <line x1="1128" y1="452" x2="1230" y2="450" stroke="#17140f" strokeWidth="5" />
-                <line x1="1136" y1="522" x2="1236" y2="516" stroke="#17140f" strokeWidth="5" />
-                <line x1="1224" y1="520" x2="1150" y2="462" stroke="#17140f" strokeWidth="4" />
-                <circle cx="1144" cy="456" r="8" fill="#e4dccd" stroke="#17140f" strokeWidth="2.4" />
-                <rect x="1056" y="434" width="86" height="18" rx="9" fill="#d8cfbd" stroke="#17140f" strokeWidth="2" />
+                {/* rear wishbones, drawn over the gearbox — they sit outboard of it */}
+                <line x1="1064" y1="446" x2="1230" y2="448" stroke="#17140f" strokeWidth="5" />
+                <line x1="1070" y1="530" x2="1236" y2="520" stroke="#17140f" strokeWidth="5" />
               </g>
 
-              {/* ---------------- shell ---------------- */}
-              <path d={BODY} fill="#f1ebe0" fillOpacity="0.001" stroke="#17140f" strokeWidth="3" strokeLinejoin="round" />
               <path d={BODY} fill="none" stroke="#17140f" strokeWidth="3" strokeLinejoin="round" />
 
-              {/* glass */}
-              <path d="M 590,382 L 672,268 C 706,250 734,244 756,244 L 756,258 C 722,266 688,300 646,348 C 624,372 606,384 590,382 Z" fill="url(#glass)" stroke="#17140f" strokeWidth="2" />
-
-              {/* shutlines, intake, canards */}
+              {/* glass, shutlines, intake */}
+              <path
+                d="M 590,382 L 672,268 C 706,250 734,244 756,244 L 756,258 C 722,266 688,300 646,348 C 624,372 606,384 590,382 Z"
+                fill="url(#glass)"
+                stroke="#17140f"
+                strokeWidth="2"
+              />
               <path d="M 556,398 C 542,452 544,514 560,562" fill="none" stroke="#17140f" strokeWidth="1.6" />
               <path d="M 946,318 C 984,384 1000,470 1004,564" fill="none" stroke="#17140f" strokeWidth="1.6" />
               <path d="M 560,398 C 700,378 852,354 946,318" fill="none" stroke="#17140f" strokeWidth="1.6" />
@@ -240,14 +221,14 @@ export default function Elevation() {
                 <Wheel key={w.cx} w={w} />
               ))}
 
-              {/* dimension line */}
+              {/* wheelbase dimension */}
               <g stroke="#2b4c7e" strokeWidth="1" fill="none">
-                <line x1="400" y1="648" x2="1234" y2="648" />
-                <line x1="400" y1="640" x2="400" y2="656" />
-                <line x1="1234" y1="640" x2="1234" y2="656" />
+                <line x1="400" y1="660" x2="1234" y2="660" />
+                <line x1="400" y1="652" x2="400" y2="668" />
+                <line x1="1234" y1="652" x2="1234" y2="668" />
               </g>
-              <rect x="762" y="638" width="112" height="20" fill="#f1ebe0" />
-              <text x="818" y="653" textAnchor="middle" className="num" fontSize="13" fill="#2b4c7e">
+              <rect x="762" y="650" width="112" height="20" fill="#f1ebe0" />
+              <text x="818" y="665" textAnchor="middle" className="num" fontSize="13" fill="#2b4c7e">
                 2 730 mm
               </text>
 
@@ -256,6 +237,7 @@ export default function Elevation() {
                 const on = k.n === active;
                 const [ax, ay] = k.anchor;
                 const [mx, my] = k.marker;
+                const elbow = ay > my ? ay - 26 : ay + 26;
                 return (
                   <g
                     key={k.n}
@@ -264,17 +246,16 @@ export default function Elevation() {
                     onMouseEnter={() => setActive(k.n)}
                     role="button"
                     tabIndex={0}
-                    onKeyDown={(e) => e.key === "Enter" && setActive(k.n)}
+                    onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setActive(k.n)}
                     aria-label={`${k.n} ${k.title}`}
                   >
                     <path
                       className={`ld ${on ? "on" : ""}`}
-                      d={`M ${mx},${my} L ${mx},${ay > my ? ay - 26 : ay + 26} L ${ax},${ay}`}
+                      d={`M ${mx},${my} L ${mx},${elbow} L ${ax},${ay}`}
                       pathLength={1}
                       fill="none"
                       stroke={on ? "#d8412a" : "#2b4c7e"}
                       strokeWidth={on ? 1.6 : 0.9}
-                      strokeDasharray="1"
                     />
                     <circle cx={ax} cy={ay} r={on ? 4.5 : 3} fill={on ? "#d8412a" : "#2b4c7e"} />
                     <g transform={`translate(${mx} ${my})`}>
@@ -287,7 +268,6 @@ export default function Elevation() {
                 );
               })}
 
-              {/* registration marks */}
               {[
                 [26, 26],
                 [1574, 26],
@@ -303,8 +283,8 @@ export default function Elevation() {
             </svg>
           </div>
           <p className="mt-3 font-sans text-[13px] leading-relaxed text-warm">
-            Fig. 1 — {c.n} {c.title}. Hover or click a number; every leader terminates on the part it names. Shell drawn at 1 : 3.27,
-            internals projected from the tub centreline.
+            Fig. 1 — {c.n} {c.title}. Hover or click a number; every leader terminates on the part it names, and every wishbone ends
+            where the wheel arch cuts the shell away.
           </p>
         </div>
       </div>
