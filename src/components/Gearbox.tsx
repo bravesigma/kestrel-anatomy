@@ -164,7 +164,7 @@ function Gate({ gear, onPick }: { gear: string; onPick: (id: string) => void }) 
 /* -------------------------------- gearbox -------------------------------- */
 export default function Gearbox() {
   const [gear, setGear] = useState("1");
-  const [throttle, setThrottle] = useState(0);
+  const [throttle, setThrottle] = useState(0.62);
   const row = byId(gear);
   const placed = place(row);
   const nextRow = ORDER[ORDER.findIndex((r) => r.id === gear) + 1];
