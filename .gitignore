@@ -3,3 +3,4 @@ dist
 .prev
 *.log
 .DS_Store
+*.blend1
