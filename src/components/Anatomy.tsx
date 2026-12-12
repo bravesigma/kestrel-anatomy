@@ -173,7 +173,7 @@ export default function Anatomy({ value, onChange }: Props) {
             <span className="label text-cadmium">Fig. 3 — exploded stack</span>
             <span className="label text-warm">hover a plate · idle tour runs until you touch it</span>
           </div>
-          <svg viewBox="0 0 780 640" className="block h-auto w-full" role="img" aria-label="Isometric exploded stack of the Kestrel's eight systems">
+          <svg viewBox="0 0 780 640" className="block h-auto w-full" role="group" aria-label="Isometric exploded stack of the Kestrel's eight systems">
             <ellipse cx={OX + CX_PLAN * K} cy={OY + CX_PLAN * 0.5 + 22} rx="215" ry="96" fill="#17140f" opacity="0.1" />
             <line
               x1={OX + CX_PLAN * K}
@@ -195,7 +195,7 @@ export default function Anatomy({ value, onChange }: Props) {
             </g>
           </svg>
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-ink/25 px-4 py-2.5">
-            <span className="label text-warm">Hint — ↑ ↓ or click a plate</span>
+            <span className="label text-warm">Hint — click or hover a plate</span>
             <span className="num text-[12px] text-ink">
               <span className="text-cadmium">{s.n}</span> {s.title} · {s.spec}
             </span>

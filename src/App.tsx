@@ -319,7 +319,14 @@ export default function App() {
                 <span className="label text-cadmium">Sheet 05</span>
                 <h2 className="font-display text-3xl leading-none sm:text-5xl">Render plates</h2>
               </div>
-              <p className="label text-warm">renders/ · five PNGs in the repository</p>
+              <a
+                href="https://github.com/bravesigma/kestrel-anatomy/tree/master/renders"
+                target="_blank"
+                rel="noreferrer"
+                className="label text-warm underline decoration-ink/30 underline-offset-4 transition-colors hover:text-cadmium hover:decoration-cadmium"
+              >
+                renders/ · seven PNGs in the repository ↗
+              </a>
             </div>
 
             <div className="mt-6 grid gap-6 lg:grid-cols-12">
@@ -360,7 +367,7 @@ export default function App() {
               <p className="mt-4 max-w-md font-sans text-[13.5px] leading-relaxed text-paper/60">
                 One module, tooth counts first, every number on this sheet derived from the same model that moves the
                 parts. Skill installed from <span className="num">github.com/wheresryan22/anatomy</span> into{" "}
-                <span className="num">.claude/skills/anatomy</span> and committed alongside this sheet. The five studio
+                <span className="num">.claude/skills/anatomy</span> and committed alongside this sheet. All seven studio
                 plates live in <span className="num">renders/</span>; the site serves optimised copies from{" "}
                 <span className="num">src/assets/plates/</span>.
               </p>
