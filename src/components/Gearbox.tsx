@@ -256,7 +256,7 @@ export default function Gearbox() {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-[1600px] gap-6 px-5 pt-8 pb-6 sm:px-8 lg:grid-cols-[150px_320px_minmax(0,1fr)_286px]">
+      <div className="mx-auto grid max-w-[1600px] gap-6 px-5 pt-8 pb-6 sm:grid-cols-2 sm:px-8 xl:grid-cols-[150px_320px_minmax(0,1fr)_286px]">
         <div className="flex flex-col items-center">
           <p className="label mb-2 self-start text-warm">Gate</p>
           <Gate gear={gear} onPick={setGear} />
