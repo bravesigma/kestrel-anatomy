@@ -3,6 +3,9 @@
 An interactive engineering plate for a supercar that does not exist: a five-sheet
 homologation dossier that takes the car apart down to every tooth on every gear.
 
+> **AI agent?** Read [`CLAUDE.md`](CLAUDE.md) first — it is the handoff prompt: rules, file
+> map, commands, design system, current state and the open questions.
+
 **Live build:** `npm run dev` · `npm run build` → a single self-contained `dist/index.html`.
 
 ---
