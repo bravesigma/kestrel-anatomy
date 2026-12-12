@@ -1,1 +1,98 @@
 @import "tailwindcss";
+
+@theme {
+  --color-paper: #f1ebe0;
+  --color-paper2: #e4dccd;
+  --color-paper3: #d8cfbd;
+  --color-ink: #17140f;
+  --color-cadmium: #d8412a;
+  --color-blueline: #2b4c7e;
+  --color-warm: #8c8478;
+
+  --font-display: "Bodoni Moda", Didot, "Times New Roman", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #f1ebe0;
+  color: #17140f;
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  overflow-x: hidden;
+}
+
+/* paper grain — sits over everything, never intercepts pointers */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.rule {
+  border-color: rgba(23, 20, 15, 0.28);
+}
+
+/* hairline drafting grid, used behind plates */
+.grid-paper {
+  background-image:
+    linear-gradient(to right, rgba(43, 76, 126, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43, 76, 126, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.on {
+  opacity: 1;
+  transform: none;
+}
+
+::selection {
+  background: #d8412a;
+  color: #f1ebe0;
+}
+
+:focus-visible {
+  outline: 2px solid #d8412a;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
