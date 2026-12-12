@@ -100,8 +100,8 @@ export default function Tach({ row, nextRow, rpmRef }: Props) {
       <circle cx={CX} cy={CY} r={R_RING} fill="url(#dialface)" stroke="#17140f" strokeWidth="2.5" />
 
       {/* working arc + redline */}
-      <path d={arcD(R_FACE - 6, START, ang(9500))} fill="none" stroke="#f1ebe0" strokeOpacity="0.3" strokeWidth="3" />
-      <path d={arcD(R_FACE - 6, ang(9500), START + SWEEP)} fill="none" stroke="#d8412a" strokeWidth="7" />
+      <path d={arcD(R_FACE + 6, START, ang(9500))} fill="none" stroke="#f1ebe0" strokeOpacity="0.28" strokeWidth="3" />
+      <path d={arcD(R_FACE + 6, ang(9500), START + SWEEP)} fill="none" stroke="#d8412a" strokeWidth="7" />
 
       {/* ticks */}
       {MINOR.map((r) => {
@@ -137,7 +137,7 @@ export default function Tach({ row, nextRow, rpmRef }: Props) {
           </text>
         );
       })}
-      <text x={CX + 78} y={CY + 96} textAnchor="middle" className="tach-num" fontSize="11" fill="#f1ebe0" fillOpacity="0.55">
+      <text x={CX - 80} y={CY + 98} textAnchor="middle" className="tach-num" fontSize="11" fill="#f1ebe0" fillOpacity="0.55">
         rpm × 1000
       </text>
 
@@ -160,8 +160,8 @@ export default function Tach({ row, nextRow, rpmRef }: Props) {
           />
         );
       })}
-      <text x={CX} y={397} textAnchor="middle" className="tach-num" fontSize="9" fill="#17140f" letterSpacing="4">
-        SHIFT LIGHT · 9 450
+      <text x={CX} y={396} textAnchor="middle" className="tach-num" fontSize="9" fill="#f1ebe0" fillOpacity="0.45" letterSpacing="4">
+        SHIFT LIGHT · ARMS AT 9 450
       </text>
 
       {/* ghost needle — where the revs land after the upshift */}

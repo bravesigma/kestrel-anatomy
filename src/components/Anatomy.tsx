@@ -119,11 +119,8 @@ function Plate({ i, on, onPick }: { i: number; on: boolean; onPick: (i: number) 
         <text x={654} y={badge[1] + 4} textAnchor="middle" className="iso-num" fontSize="10" fontWeight="600" fill={on ? "#f1ebe0" : "#17140f"}>
           {s.n}
         </text>
-        <text x={672} y={badge[1] + 4} className="iso-num" fontSize="13" fontWeight={on ? 600 : 400} fill={on ? "#d8412a" : "#17140f"}>
+        <text x={672} y={badge[1] + 5} className="iso-num" fontSize="14" fontWeight={on ? 600 : 400} fill={on ? "#d8412a" : "#17140f"}>
           {s.title.toUpperCase()}
-        </text>
-        <text x={672} y={badge[1] + 18} className="iso-num" fontSize="10" fill="#8c8478">
-          {s.spec.split(" · ")[0]}
         </text>
       </g>
     </g>
