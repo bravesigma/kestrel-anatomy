@@ -9,9 +9,10 @@
   --color-blueline: #2b4c7e;
   --color-warm: #8c8478;
 
-  --font-display: "Bodoni Moda", Didot, "Times New Roman", Georgia, serif;
+  --font-display: "Antonio", "Arial Narrow", Haettenschweiler, Impact, sans-serif;
+  --font-serif: "Bodoni Moda", Didot, "Times New Roman", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
@@ -88,6 +89,32 @@ section[id] {
 :focus-visible {
   outline: 2px solid #d8412a;
   outline-offset: 3px;
+}
+
+/* instrument + isometric figures */
+.tach-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+.tach-gear {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.iso-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.aside-voice {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* fixed spine rail */
+.spine {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
 }
 
 @media (prefers-reduced-motion: reduce) {

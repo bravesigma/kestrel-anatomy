@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ROWS, byId, liveAt, IDLE, REDLINE, SHIFT_MS, FINAL_DRIVE, type Row } from "../data/kestrel";
+import Tach from "./Tach";
 
 /* --------------------------------------------------------------------
    One module for the whole main train: every pair sums to 94 teeth,
@@ -166,6 +167,7 @@ export default function Gearbox() {
   const [throttle, setThrottle] = useState(0);
   const row = byId(gear);
   const placed = place(row);
+  const nextRow = ORDER[ORDER.findIndex((r) => r.id === gear) + 1];
 
   const rpm = useRef(IDLE);
   const base = useRef(0);
@@ -215,7 +217,11 @@ export default function Gearbox() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON") return;
+      const box = document.getElementById("plate-02");
+      if (!box) return;
+      const r = box.getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.85 || r.bottom < window.innerHeight * 0.15) return;
       const i = GATE.indexOf(gear);
       if (e.key === "ArrowUp" || e.key === "ArrowRight") {
         e.preventDefault();
@@ -250,10 +256,21 @@ export default function Gearbox() {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-[1600px] gap-8 px-5 pt-8 pb-6 sm:px-8 lg:grid-cols-[168px_1fr_296px]">
+      <div className="mx-auto grid max-w-[1600px] gap-6 px-5 pt-8 pb-6 sm:px-8 lg:grid-cols-[150px_320px_minmax(0,1fr)_286px]">
         <div className="flex flex-col items-center">
-          <p className="label mb-2 self-start text-warm">Sequential gate</p>
+          <p className="label mb-2 self-start text-warm">Gate</p>
           <Gate gear={gear} onPick={setGear} />
+        </div>
+
+        <div className="flex flex-col">
+          <p className="label mb-2 text-warm">Fig. 2A — tachometer</p>
+          <div className="border border-ink/40 bg-ink p-2">
+            <Tach row={row} nextRow={nextRow} rpmRef={rpm} />
+          </div>
+          <p className="mt-2 font-sans text-[12.5px] leading-snug text-warm">
+            The dashed needle is where the revs land the instant the dogs engage. It is computed from the two ratios, not
+            drawn by eye — and past 9 450 the bar above it flashes.
+          </p>
         </div>
 
         <div className="border border-ink/40 bg-paper p-3">

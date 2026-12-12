@@ -205,3 +205,74 @@ export const CALLOUTS: Callout[] = [
   { n: "09", title: "Diffuser", anchor: [1480, 555], marker: [1480, 630], body: "14° ramp, four strakes, sealed to the underfloor. It makes 61 % of the car's downforce and costs 0.06 of Cd doing it.", spec: "ClA 3.60 total" },
   { n: "10", title: "Cockpit", anchor: [790, 450], marker: [790, 116], body: "Two seat shells, fixed; the pedals and column move instead. Six-point harness, 2.4 turns lock-to-lock, and a shift light that arms at 9 200.", spec: "2.4 turns · 1 148 mm roof" },
 ];
+
+/* --------------------------- the dissection index --------------------------- */
+
+export type System = { n: string; title: string; spec: string; body: string; t: number };
+
+export const SYSTEMS: System[] = [
+  {
+    n: "01",
+    title: "Skin",
+    spec: "14 panels · 3.0 mm gaps · 110 µm",
+    t: 15,
+    body:
+      "Fourteen carbon panels hanging on eleven locating brackets. The doors cut into the roof so the tub never loses a section, and the front clip lifts off in one piece with the lamps still connected. Every gap is 3.0 mm ±0.4 — at 441 km/h the air finds a 0.6 mm step and whistles.",
+  },
+  {
+    n: "02",
+    title: "Skeleton",
+    spec: "63 kg tub · 42 000 Nm/deg",
+    t: 20,
+    body:
+      "One tub, T800 over T400 pre-preg, 63 kg, eleven autoclave cycles, 42 000 Nm/deg with the engine out. Titanium subframes carry suspension loads around it rather than through it, and the toe board sits 690 mm behind the front axle — the driver's feet are behind the wheel, not over it.",
+  },
+  {
+    n: "03",
+    title: "Muscle",
+    spec: "5 996 cc · 1 181 hp system",
+    t: 26,
+    body:
+      "A 60° V12 on a flat-plane crank, 94.0 × 72.0 mm, 13.2 : 1, redline 9 800, worth 1 020 hp alone. A 120 kW MGU-K sits on the crank nose and fills 4 200 – 7 000 rpm, so the turbos never have to make torque the driver can feel arriving late. Together: 1 181 hp and 980 Nm.",
+  },
+  {
+    n: "04",
+    title: "Circulation",
+    spec: "94 L/min · 78 L cell · 8.5 L sump",
+    t: 13,
+    body:
+      "Two intercoolers and three radiators, 78 litres in an FIA bladder sitting low in the floor, an 8.5 L dry sump with a scavenge pump on each bank. Coolant moves 94 L/min at 6 000 rpm and the oil is held under 130 °C at 9 800 rpm in a 38 °C ambient.",
+  },
+  {
+    n: "05",
+    title: "Respiration",
+    spec: "2 × 64 mm throttle · 118 dB(A)",
+    t: 14,
+    body:
+      "Twin magnesium airboxes feeding two 64 mm throttle bodies, Inconel 625 manifolds that go straw-blue at 1 050 °C, and a 4.1 kg exhaust that exits above the diffuser where the low-pressure zone pulls on it. 118 dB(A) at 9 000 — two cylinders short of the limit.",
+  },
+  {
+    n: "06",
+    title: "Nervous",
+    spec: "240 Hz damping · 12 ms traction",
+    t: 11,
+    body:
+      "A six-core ECU on a 400 V bus, 240 Hz damper control, 12 ms traction sampling and drive-by-wire with a mechanical backup cable to the throttles. Every sensor on the car is read forty times before the driver has finished deciding what the corner did.",
+  },
+  {
+    n: "07",
+    title: "Joints",
+    spec: "118 / 126 mm · 410 mm CCM-R",
+    t: 17,
+    body:
+      "Double wishbone front and rear, pushrod into inboard Öhlins TTX40 bolted to the tub, 118 and 126 mm of travel, four-way adjustable. 410 × 38 mm carbon-ceramic discs behind six-piston monoblocs: 100 → 0 in 28.4 m, 200 → 0 in 72.6 m.",
+  },
+  {
+    n: "08",
+    title: "Reflexes",
+    spec: "42 ms shift · 1.45 g launch",
+    t: 12,
+    body:
+      "Launch control holds 1.45 g, the dog-box commits in 42 ms behind an ignition cut, the rear axle blends up to 0.25 g of regen through the MGU-K, and the wing travels 12° → 68° in 0.6 s. The car reacts four times faster than the driver's foot.",
+  },
+];
